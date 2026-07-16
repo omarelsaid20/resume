@@ -10,11 +10,11 @@ export default function Home() {
     <>
       <Sidebar />
       <main className="lg:ml-20 pt-16 lg:pt-0">
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Contact />
+        <Hero position="fullstack" />
+        <About position="fullstack" />
+        <Skills position="fullstack" />
+        <Experience position="fullstack" />
+        <Contact position="fullstack" />
       </main>
     </>
   );

@@ -1,6 +1,8 @@
 "use client";
 
-import { profile, achievements, education } from "@/data/resume";
+import fullstack_resume from "@/data/resume";
+import frontend_resume from "@/data/frontend_resume";
+
 import { FadeIn, motion } from "@/components/animations";
 
 function SparkleIcon({ className }: { className?: string }) {
@@ -35,7 +37,10 @@ function ArrowRightIcon({ className }: { className?: string }) {
   );
 }
 
-export default function About() {
+export default function About({ position }: { position?: "fullstack" | "frontend" }) {
+  const data = position === "fullstack" ? fullstack_resume : frontend_resume;
+
+  const { profile, achievements, education, } = data;
   return (
     <section id="about" className="relative py-24 px-6 lg:px-16 bg-neutral-50 dark:bg-neutral-900 overflow-hidden">
       {/* Background Effects */}

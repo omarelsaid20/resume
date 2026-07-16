@@ -126,3 +126,14 @@ export const statistics = [
   { value: "5+", label: "Companies Worked" },
   { value: "20+", label: "Technologies" },
 ];
+
+
+export default {
+  personalInfo,
+  profile,
+  achievements,
+  education,
+  skills,
+  experiences,
+  statistics,
+};

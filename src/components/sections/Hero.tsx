@@ -1,6 +1,8 @@
 "use client";
 
-import { personalInfo, statistics } from "@/data/resume";
+import fullstack_resume from "@/data/resume";
+import frontend_resume from "@/data/frontend_resume";
+
 import { motion } from "@/components/animations";
 import { Counter } from "@/components/animations";
 
@@ -44,14 +46,17 @@ function ChevronDownIcon({ className }: { className?: string }) {
   );
 }
 
-const socialLinks = [
-  { href: personalInfo.linkedin, icon: LinkedInIcon, label: "LinkedIn" },
-  { href: personalInfo.github, icon: GitHubIcon, label: "GitHub" },
-  { href: `mailto:${personalInfo.email}`, icon: MailIcon, label: "Email" },
-  { href: `tel:${personalInfo.phone}`, icon: PhoneIcon, label: "Phone" },
-];
+export default function Hero({ position }: { position?: "fullstack" | "frontend" }) {
+  const data = position === "fullstack" ? fullstack_resume : frontend_resume;
 
-export default function Hero() {
+  const { personalInfo, statistics } = data;
+
+  const socialLinks = [
+    { href: personalInfo.linkedin, icon: LinkedInIcon, label: "LinkedIn" },
+    { href: personalInfo.github, icon: GitHubIcon, label: "GitHub" },
+    { href: `mailto:${personalInfo.email}`, icon: MailIcon, label: "Email" },
+    { href: `tel:${personalInfo.phone}`, icon: PhoneIcon, label: "Phone" },
+  ];
   const scrollToAbout = () => {
     const element = document.getElementById("about");
     if (element) {

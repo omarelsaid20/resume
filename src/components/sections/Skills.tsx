@@ -1,6 +1,7 @@
 "use client";
 
-import { skills } from "@/data/resume";
+import fullstack_resume from "@/data/resume";
+import frontend_resume from "@/data/frontend_resume";
 import { FadeIn, motion } from "@/components/animations";
 
 // Gradient colors for each category
@@ -13,16 +14,16 @@ const categoryGradients = [
   "from-indigo-500 to-violet-500",
 ];
 
-const skillCategories = [
-  { title: "Frontend", skills: skills.frontend },
-  { title: "Backend", skills: skills.backend },
-  { title: "Database", skills: skills.database },
-  { title: "Tools", skills: skills.tools },
-  { title: "Payments", skills: skills.payments },
-  { title: "Languages", skills: skills.languages },
-];
 
-export default function Skills() {
+
+export default function Skills({ position }: { position?: "fullstack" | "frontend" }) {
+  const data = position === "fullstack" ? fullstack_resume : frontend_resume;
+
+  const { skills } = data;
+  const skillCategories = Object.entries(skills).map(([key, value]) => ({
+    title: key.toUpperCase(),
+    skills: value,
+  }));
   return (
     <section id="skills" className="relative py-24 px-6 lg:px-16 bg-white dark:bg-neutral-950 overflow-hidden">
       {/* Background Effects */}

@@ -1,6 +1,7 @@
 "use client";
 
-import { personalInfo } from "@/data/resume";
+import fullstack_resume from "@/data/resume";
+import frontend_resume from "@/data/frontend_resume";
 import { FadeIn, StaggerContainer, StaggerItem, motion } from "@/components/animations";
 
 function MailIcon({ className }: { className?: string }) {
@@ -44,41 +45,51 @@ function MapPinIcon({ className }: { className?: string }) {
   );
 }
 
-const contactItems = [
-  {
-    icon: MailIcon,
-    label: "Email",
-    value: personalInfo.email,
-    href: `mailto:${personalInfo.email}`,
-  },
-  {
-    icon: PhoneIcon,
-    label: "Phone",
-    value: personalInfo.phone,
-    href: `tel:${personalInfo.phone}`,
-  },
-  {
-    icon: MapPinIcon,
-    label: "Location",
-    value: personalInfo.location,
-    href: null,
-  },
-];
+const contactItems = (position: "fullstack" | "frontend") => {
+  const data = position === "fullstack" ? fullstack_resume : frontend_resume;
+  const { personalInfo } = data;
+  return [
+    {
+      icon: MailIcon,
+      label: "Email",
+      value: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+    },
+    {
+      icon: PhoneIcon,
+      label: "Phone",
+      value: personalInfo.phone,
+      href: `tel:${personalInfo.phone}`,
+    },
+    {
+      icon: MapPinIcon,
+      label: "Location",
+      value: personalInfo.location,
+      href: null,
+    },
+  ];
+}
 
-const socialLinks = [
-  {
-    icon: LinkedInIcon,
-    label: "LinkedIn",
-    href: personalInfo.linkedin,
-  },
-  {
-    icon: GitHubIcon,
-    label: "GitHub",
-    href: personalInfo.github,
-  },
-];
+const socialLinks = (position: "fullstack" | "frontend") => {
+  const data = position === "fullstack" ? fullstack_resume : frontend_resume;
+  const { personalInfo } = data;
+  return [
+    {
+      icon: LinkedInIcon,
+      label: "LinkedIn",
+      href: personalInfo.linkedin,
+    },
+    {
+      icon: GitHubIcon,
+      label: "GitHub",
+      href: personalInfo.github,
+    },
+  ];
+}
 
-export default function Contact() {
+export default function Contact({ position }: { position?: "fullstack" | "frontend" }) {
+  const data = position === "fullstack" ? fullstack_resume : frontend_resume;
+  const { personalInfo } = data;
   return (
     <section id="contact" className="py-24 px-6 lg:px-16 bg-white dark:bg-neutral-950">
       <div className="max-w-5xl mx-auto">
@@ -109,7 +120,7 @@ export default function Contact() {
 
             {/* Contact Items */}
             <StaggerContainer staggerDelay={0.1} className="space-y-4 mb-10">
-              {contactItems.map((item, index) => (
+              {contactItems(position ?? "fullstack").map((item, index) => (
                 <StaggerItem key={index}>
                   <div className="flex items-center gap-4">
                     <span className="shrink-0 w-12 h-12 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
@@ -137,7 +148,7 @@ export default function Contact() {
             <div>
               <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-4">Follow me on</p>
               <div className="flex gap-3">
-                {socialLinks.map((social, index) => (
+                {socialLinks(position ?? "fullstack").map((social, index) => (
                   <motion.a
                     key={index}
                     href={social.href}

@@ -1,6 +1,7 @@
 "use client";
 
-import { experiences } from "@/data/resume";
+import fullstack_resume from "@/data/resume";
+import frontend_resume from "@/data/frontend_resume";
 import { FadeIn, motion } from "@/components/animations";
 
 function ArrowRightIcon({ className }: { className?: string }) {
@@ -11,7 +12,10 @@ function ArrowRightIcon({ className }: { className?: string }) {
   );
 }
 
-export default function Experience() {
+export default function Experience({ position }: { position?: "fullstack" | "frontend" }) {
+  const data = position === "fullstack" ? fullstack_resume : frontend_resume;
+
+  const { experiences } = data;
   return (
     <section id="experience" className="relative py-24 px-6 lg:px-16 bg-neutral-50 dark:bg-neutral-900 overflow-hidden">
       {/* Background decoration */}
