@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: "Omar Elsaid",
-  title: "Full Stack Developer",
+  title: "Full-Stack Developer",
   email: "omar.aboobia@gmail.com",
   phone: "+201012052557",
   linkedin: "https://linkedin.com/in/omar-elsaid",
@@ -8,94 +8,117 @@ export const personalInfo = {
   location: "Egypt",
 };
 
-export const profile = `Full Stack Developer specializing in MERN stack development (MongoDB, Express.js, React.js, Node.js), with proven experience building scalable, high-performance web applications from end to end. Skilled in modern frontend technologies including React.js, Next.js, TypeScript, and state management solutions (Redux Toolkit, Zustand), alongside strong backend expertise in Node.js, Express.js, and Nest.js. Proficient in database design and management with MongoDB, MySQL, and Supabase, and experienced in integrating REST APIs and third-party services. Adept at translating UI/UX designs into responsive, user-friendly interfaces while ensuring robust server-side logic and optimized performance. Committed to writing clean, maintainable code and collaborating across teams to deliver impactful digital solutions.`;
+export const profile = `Full-stack developer who builds and ships production web applications end to end with Node.js and React.js, with hands-on experience building AI agent-driven products — chat and voice agents, RAG pipelines, Google ADK, and Vertex AI — alongside traditional fullstack development. Strong across the modern JavaScript/TypeScript stack — React.js, Next.js, NestJS, and Express.js — with solid command of REST API design, relational and NoSQL databases (MySQL, MongoDB, Supabase, Convex), and Git-based collaboration. Comfortable owning features from the database and API layer through to responsive, high-performance UIs, and effective working in fast-paced, cross-functional teams.`;
 
 export const achievements = [
-  "Helped establish and implement a scalable and maintainable frontend architecture using the right tools and libraries, improving team collaboration and long-term project efficiency.",
-  "Assisted in refactoring a legacy codebase, enhancing readability, maintainability, and overall system performance.",
-  "Successfully integrated payment systems with GoCardless and Stripe, ensuring secure and seamless financial transactions.",
-  "Delivered multiple full-stack MERN applications with scalable architecture, implementing RESTful APIs and optimized database queries for improved performance.",
+  "Building NarraOS, a healthcare screening platform end-to-end with Next.js, Node.js/NestJS, Convex, and Better Auth.",
+  "Built and shipped AI sales agents (text chat & voice) using Google ADK, Vertex AI, RAG pipelines, Claude, and OpenAI APIs.",
+  "Integrated real-time phone communications with Twilio and automated billing with Stripe & GoCardless.",
+  "Designed scalable frontend architectures, reusable component systems, and custom hooks across multiple production products.",
 ];
 
 export const education = {
-  degree: "Faculty of Computers and Information",
+  degree: "Faculty of computers and information",
   university: "Mansoura University",
   location: "Mansoura, Egypt",
-  period: "2016 - 2020",
+  period: "2016 – 2020",
 };
 
 export const skills = {
-  frontend: [
-    "React.js",
-    "Next.js",
-    "Redux Toolkit",
-    "React Query",
-    "MUI",
-    "Framer Motion",
-    "Styled Components",
-    "Shadcn UI",
-    "Bootstrap",
-    "Tailwind CSS",
-  ],
   backend: [
     "Node.js",
     "Express.js",
-    "Nest.js",
+    "NestJS",
     "REST APIs",
-    "SSR",
+    "GraphQL",
     "Socket.io",
     "tRPC",
+    "SSR",
   ],
-  database: ["MongoDB", "MySQL", "Supabase", "Firebase"],
-  tools: ["Git", "Agile Methodologies", "Postman", "CI/CD Basics"],
-  payments: ["Stripe", "GoCardless"],
-  languages: ["JavaScript", "TypeScript", "Python"],
+  frontend: [
+    "React.js",
+    "Next.js",
+    "TypeScript",
+    "JavaScript (ES6+)",
+    "Redux Toolkit",
+    "Zustand",
+    "React Query (TanStack Query)",
+    "tRPC",
+    "Framer Motion",
+  ],
+  ai: [
+    "Google ADK",
+    "Vertex AI",
+    "RAG",
+    "Claude & OpenAI API integration",
+    "AI agent (chat & voice)",
+    "Typesense (search)",
+  ],
+  database: [
+    "MySQL",
+    "MongoDB",
+    "Supabase (PostgreSQL)",
+    "Firebase",
+    "Convex",
+  ],
+  styling: [
+    "Tailwind CSS",
+    "Shadcn UI",
+    "MUI",
+    "Styled Components",
+    "Bootstrap",
+    "Responsive & pixel-perfect design",
+  ],
+  toolsAndCloud: [
+    "Git",
+    "Postman",
+    "Agile",
+    "CI/CD",
+    "Stripe & GoCardless integrations",
+    "Twilio",
+    "Google Cloud Platform (Cloud Run, Cloud Functions)",
+  ],
 };
 
 export const experiences = [
   {
     title: "Full Stack Developer",
-    company: "Carpass.ai",
-    location: "London - Remote",
-    period: "Sep 2025 - Present",
+    company: "Naralabs.ai",
+    location: "Riyadh, SA - Remote",
+    period: "Jan 2026 - Present",
     responsibilities: [
-      "Developed and maintained a full-stack web application powered by AI agents using Next.js (frontend) and Nest.js (backend), ensuring high performance, scalability, and clean architecture.",
-      "Integrated Vertex AI to build intelligent, automated agent workflows, enhancing the platform's ability to process, reason, and respond dynamically.",
-      "Deployed and optimized the application on Google Cloud Platform (GCP), leveraging Cloud Run, Cloud Functions, and other managed services for reliability and cost efficiency.",
-      "Implemented real-time and automated communication features through Twilio (SMS, WhatsApp, voice).",
-      "Managed analytics, tracking, and user behavior insights using Google Analytics and HubSpot integrations.",
-      "Built high-performance search and indexing features using Typesense, improving search accuracy and response times.",
-      "Utilized Firebase services for authentication, Firestore/Realtime DB, cloud storage, and serverless functionality.",
-      "Collaborated with cross-functional teams to deliver smooth user experiences, AI-powered workflows, and robust backend services.",
-    ],
-  },
-  {
-    title: "Frontend Developer",
-    company: "BDAS",
-    location: "Mansoura, Egypt",
-    period: "Feb 2025 - Sep 2025",
-    responsibilities: [
-      "Designed and implemented the project folder structure for a scalable React application.",
-      "Integrated React Query for API calls, reducing integration time and improving data-fetching efficiency.",
-      "Implemented Zustand for global state management, making state setup simpler and more maintainable.",
-      "Developed reusable custom hooks for 'load on scroll' functionality, making infinite scrolling easy to implement across multiple components.",
-      "Converted complex Figma designs into pixel-perfect, responsive UIs using Tailwind CSS and Shadcn UI.",
-      "Collaborated with backend engineers to ensure smooth and reliable API data flow.",
+      "Building NarraOS, a healthcare screening platform, end-to-end using React, Next.js, and TypeScript on the frontend and Node.js / NestJS on the backend, with Convex powering the reactive backend.",
+      "Developed real-time, data-driven features — case management, notifications, and referral/appointment workflows — backed by Convex.",
+      "Implemented security and compliance measures aligned with PDPL, including CSP headers, rate limiting, and security audit logging; handled authentication with Better Auth.",
+      "Designed and integrated REST APIs and third-party services with attention to performance, security, and data-compliance requirements.",
+      "Built reusable, accessible UI components and a maintainable frontend architecture for a complex clinical workflow product.",
     ],
   },
   {
     title: "Full Stack Developer",
-    company: "Inbots",
-    location: "Damietta, Egypt",
-    period: "Nov 2023 - Feb 2025",
+    company: "Carpass.ai",
+    location: "London - Remote",
+    period: "Aug 2025 - Jan 2026",
     responsibilities: [
-      "Maintained and updated an existing legacy codebase, ensuring smooth delivery of new features and bug fixes without disrupting production.",
-      "Built a high-performance landing page using Next.js, following SEO best practices to improve search engine visibility.",
-      "Developed a dashboard with React.js and TypeScript for real-time data management and analytics.",
-      "Created reusable UI components to maintain consistency and speed up development.",
-      "Integrated RESTful APIs and implemented minor backend features in Node.js for better system functionality.",
-      "Implemented backend features in Node.js and Express, including API endpoints and data processing logic, to support new frontend functionalities.",
-      "Collaborated closely with designers and backend engineers to ensure a seamless user experience.",
+      "Owned the frontend architecture and UX across all of Carpass's customer-facing websites, converting product requirements into polished, high-performance interfaces with Next.js and TypeScript.",
+      "Built and shipped AI sales agents — text chat agents and voice agents — using Google ADK and Vertex AI, with a RAG pipeline to manage and ground responses in a knowledgebase.",
+      "Integrated Claude and OpenAI as additional LLM providers for the agent platform (a SaaS product).",
+      "Used Typesense to build a fast search tool powering the agents' knowledge retrieval.",
+      "Integrated Twilio for live voice calling, connecting agents to real customers over the phone for automated sales conversations.",
+      "Implemented Stripe and GoCardless for payment processing, handling both card and direct-debit billing flows.",
+      "Worked across the stack (Next.js frontend, NestJS backend) to ship these features end-to-end — from data/API layer to UI.",
+    ],
+  },
+  {
+    title: "Frontend developer",
+    company: "BDAS",
+    location: "Mansoura, Egypt",
+    period: "Feb 2025 - Sep 2025",
+    responsibilities: [
+      "Designed a scalable React application structure and component architecture from the ground up.",
+      "Integrated React Query for data fetching and Zustand for global state, simplifying setup and improving maintainability.",
+      "Built reusable custom hooks (including infinite / \"load on scroll\") reused across multiple components.",
+      "Converted complex Figma designs into pixel-perfect, responsive UIs with Tailwind CSS and Shadcn UI, working closely with backend engineers on reliable API data flow.",
     ],
   },
   {
@@ -110,7 +133,19 @@ export const experiences = [
     ],
   },
   {
-    title: "Web Service Developer",
+    title: "Frontend Developer",
+    company: "Inbots",
+    location: "Damietta, Egypt",
+    period: "Nov 2023 - Feb 2025",
+    responsibilities: [
+      "Maintained and extended a legacy codebase, shipping new features and bug fixes without disrupting production.",
+      "Built an SEO-optimized, high-performance landing page with Next.js and a real-time analytics dashboard with React.js and TypeScript.",
+      "Implemented backend features in Node.js and Express — REST endpoints and data processing logic — to support new frontend functionality.",
+      "Created reusable UI components for visual consistency and faster delivery.",
+    ],
+  },
+  {
+    title: "Web service developer",
     company: "Upwork",
     location: "Freelance",
     period: "Jan 2023",
@@ -121,12 +156,11 @@ export const experiences = [
 ];
 
 export const statistics = [
-  { value: "2+", label: "Years Experience" },
-  { value: "10+", label: "Projects Completed" },
-  { value: "5+", label: "Companies Worked" },
-  { value: "20+", label: "Technologies" },
+  { value: "3+", label: "Years Experience" },
+  { value: "15+", label: "Projects Completed" },
+  { value: "6", label: "Companies Worked" },
+  { value: "30+", label: "Technologies" },
 ];
-
 
 export default {
   personalInfo,

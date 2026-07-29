@@ -21,7 +21,7 @@ export default function Skills({ position }: { position?: "fullstack" | "fronten
 
   const { skills } = data;
   const skillCategories = Object.entries(skills).map(([key, value]) => ({
-    title: key.toUpperCase(),
+    title: key === "toolsAndCloud" ? "TOOLS & CLOUD" : key.toUpperCase(),
     skills: value,
   }));
   return (
@@ -111,7 +111,7 @@ export default function Skills({ position }: { position?: "fullstack" | "fronten
                 className="group relative h-full p-6 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-sm rounded-2xl border border-neutral-200/80 dark:border-neutral-800 hover:shadow-xl hover:shadow-neutral-200/50 dark:hover:shadow-neutral-900/50 transition-all duration-300 overflow-hidden"
               >
                 {/* Gradient accent bar */}
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${categoryGradients[index]} opacity-60 group-hover:opacity-100 transition-opacity`} />
+                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${categoryGradients[index % categoryGradients.length]} opacity-60 group-hover:opacity-100 transition-opacity`} />
 
                 {/* Category number */}
                 <span className="absolute top-4 right-4 text-5xl font-bold text-neutral-100 dark:text-neutral-800 select-none pointer-events-none">
@@ -120,7 +120,7 @@ export default function Skills({ position }: { position?: "fullstack" | "fronten
 
                 {/* Category Title */}
                 <div className="mb-5">
-                  <h3 className={`inline-block text-lg font-bold bg-gradient-to-r ${categoryGradients[index]} bg-clip-text text-transparent`}>
+                  <h3 className={`inline-block text-lg font-bold bg-gradient-to-r ${categoryGradients[index % categoryGradients.length]} bg-clip-text text-transparent`}>
                     {category.title}
                   </h3>
                 </div>
