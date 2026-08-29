@@ -36,6 +36,17 @@ All resume content (personal info, skills, experience, education, etc.) is centr
   - `Counter`: Animated number counting
   - `HoverScale` / `HoverLift`: Interactive hover effects
 
+### AI Chat Agent
+A floating chat widget lets visitors ask questions about the resume. It is built on the Vercel AI SDK (`ai`, `@ai-sdk/openai`, `@ai-sdk/react`) and runs on `gpt-4o-mini`.
+
+- **Route handler**: `src/app/api/chat/route.ts` — the project's only API route. It rate-limits by IP, validates the body with zod, builds the system prompt, and streams via `streamText().toUIMessageStreamResponse()`.
+- **Grounding**: the entire resume is serialized into the system prompt by `buildResumeContext()` in `src/lib/resume-context.ts`. There is no RAG layer and none is needed — resume facts must always come from `src/data/*`, never be hardcoded in the prompt or the tools.
+- **Server tools** (`execute` in the route): `getExperience`, `getSkills`, `getContactInfo`, `captureLead`.
+- **Client tools** (no `execute`; handled by `onToolCall` in the widget): `navigateToSection`, `downloadResume`.
+- **Widget**: `src/components/chat/ChatWidget.tsx`, mounted per page so it answers from the matching resume variant (`position="fullstack"` on `/`, `"frontend"` on `/frontend`).
+- **Lead capture**: `captureLead` writes to a Supabase `leads` table via `src/lib/supabase.ts` (server-only). Schema is in `supabase/leads.sql`. The table has RLS enabled with no policies, so it requires the **secret** key (`sb_secret_…`, formerly `service_role`) — the publishable/anon key cannot insert.
+- **Env**: `OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` — see `.env.example`. The legacy `SUPABASE_SERVICE_ROLE_KEY` name is still accepted as a fallback. The route degrades gracefully when Supabase is unset (the lead tool reports failure instead of throwing).
+
 ### Theme System
 The app uses a custom `ThemeProvider` (client component) that:
 - Persists theme preference in localStorage
@@ -64,11 +75,14 @@ src/
 │   ├── layout.tsx     # Root layout with metadata and theme provider
 │   ├── page.tsx       # Home page (composes all sections)
 │   └── globals.css    # Global styles, theme variables, Tailwind imports
+│   └── api/chat/      # AI chat agent route handler
 ├── components/
 │   ├── animations/    # Framer Motion animation wrappers
+│   ├── chat/          # Floating AI chat widget + its inline icons
 │   ├── layout/        # Sidebar navigation
 │   ├── sections/      # Page sections (Hero, About, Skills, etc.)
 │   └── ThemeProvider.tsx  # Client-side theme management
+├── lib/               # Server-side helpers (resume context, rate limit, Supabase)
 └── data/
     └── resume.ts      # All portfolio content (export const objects)
 ```
