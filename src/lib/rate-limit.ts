@@ -10,37 +10,40 @@
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 
-const LIMITS = [
+type Limit = { windowMs: number; max: number };
+
+const CHAT_LIMITS: readonly Limit[] = [
   { windowMs: MINUTE, max: 10 },
   { windowMs: HOUR, max: 40 },
-] as const;
+];
 
-const LONGEST_WINDOW = Math.max(...LIMITS.map((limit) => limit.windowMs));
+/** How long hits are remembered, so no limit may use a longer window. */
+const LONGEST_WINDOW = HOUR;
 
 const hits = new Map<string, number[]>();
 
 export type RateLimitResult = { ok: true } | { ok: false; retryAfter: number };
 
-export function checkRateLimit(ip: string): RateLimitResult {
+export function checkRateLimit(key: string, limits = CHAT_LIMITS): RateLimitResult {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((time) => now - time < LONGEST_WINDOW);
+  const recent = (hits.get(key) ?? []).filter((time) => now - time < LONGEST_WINDOW);
 
-  for (const { windowMs, max } of LIMITS) {
+  for (const { windowMs, max } of limits) {
     const inWindow = recent.filter((time) => now - time < windowMs);
     if (inWindow.length >= max) {
-      hits.set(ip, recent);
+      hits.set(key, recent);
       const oldest = inWindow[0];
       return { ok: false, retryAfter: Math.ceil((windowMs - (now - oldest)) / 1000) };
     }
   }
 
   recent.push(now);
-  hits.set(ip, recent);
+  hits.set(key, recent);
 
   // Keep the map from growing unbounded across long-lived instances.
   if (hits.size > 5_000) {
-    for (const [key, times] of hits) {
-      if (times.every((time) => now - time >= LONGEST_WINDOW)) hits.delete(key);
+    for (const [oldKey, times] of hits) {
+      if (times.every((time) => now - time >= LONGEST_WINDOW)) hits.delete(oldKey);
     }
   }
 

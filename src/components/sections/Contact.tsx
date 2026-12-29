@@ -3,6 +3,7 @@
 import fullstack_resume from "@/data/resume";
 import frontend_resume from "@/data/frontend_resume";
 import { FadeIn, StaggerContainer, StaggerItem, motion } from "@/components/animations";
+import ContactForm from "./ContactForm";
 
 function MailIcon({ className }: { className?: string }) {
   return (
@@ -166,44 +167,8 @@ export default function Contact({ position }: { position?: "fullstack" | "fronte
             </div>
           </FadeIn>
 
-          {/* Quick Contact Card */}
           <FadeIn direction="right" delay={0.2}>
-            <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.2 }}
-              className="p-8 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700"
-            >
-              <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mb-4">
-                Let's Work Together
-              </h3>
-              <p className="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-6">
-                Whether you're looking for a full-stack developer to join your team,
-                need help with a specific project, or just want to connect, I'd love to hear from you.
-              </p>
-
-              <div className="space-y-3">
-                <motion.a
-                  href={`mailto:${personalInfo.email}`}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex items-center justify-center gap-2 w-full py-3 px-6 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors duration-200"
-                >
-                  <MailIcon className="w-5 h-5" />
-                  Send an Email
-                </motion.a>
-                <motion.a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex items-center justify-center gap-2 w-full py-3 px-6 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white font-medium rounded-lg border border-neutral-200 dark:border-neutral-600 hover:border-neutral-400 dark:hover:border-neutral-500 transition-colors duration-200"
-                >
-                  <LinkedInIcon className="w-5 h-5" />
-                  Connect on LinkedIn
-                </motion.a>
-              </div>
-            </motion.div>
+            <ContactForm position={position ?? "fullstack"} email={personalInfo.email} />
           </FadeIn>
         </div>
 

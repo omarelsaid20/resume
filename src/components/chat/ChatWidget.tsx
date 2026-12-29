@@ -6,6 +6,8 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
 
 import type { ChatMessage } from "@/app/api/chat/route";
+import { getResume } from "@/lib/resume-context";
+import ChatMarkdown from "./ChatMarkdown";
 import { ChatIcon, CloseIcon, SendIcon, SparkleIcon } from "./icons";
 
 type Position = "fullstack" | "frontend";
@@ -25,7 +27,8 @@ function friendlyError(error: Error): string {
   } catch {
     // not JSON — fall through
   }
-  return error.message || "Something went wrong.";
+  const message = error.message || "Something went wrong";
+  return message.endsWith(".") ? message : `${message}.`;
 }
 
 export default function ChatWidget({ position = "fullstack" }: { position?: Position }) {
@@ -61,6 +64,22 @@ export default function ChatWidget({ position = "fullstack" }: { position?: Posi
   });
 
   const busy = status === "submitted" || status === "streaming";
+  const { email } = getResume(position).personalInfo;
+
+  // The model can end a turn without an error and without an answer. Say so
+  // instead of leaving the visitor looking at nothing.
+  const lastMessage = messages.at(-1);
+  const emptyAnswer =
+    status === "ready" &&
+    lastMessage?.role === "assistant" &&
+    !lastMessage.parts.some(
+      (part) => (part.type === "text" && part.text.trim()) || part.type.startsWith("tool-"),
+    );
+  const problem = error
+    ? friendlyError(error)
+    : emptyAnswer
+      ? "No answer came back."
+      : null;
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -160,7 +179,7 @@ export default function ChatWidget({ position = "fullstack" }: { position?: Posi
                 const text = message.parts
                   .filter((part) => part.type === "text")
                   .map((part) => part.text)
-                  .join("");
+                  .join("\n\n");
 
                 const runningTool = message.parts.some(
                   (part) =>
@@ -181,13 +200,14 @@ export default function ChatWidget({ position = "fullstack" }: { position?: Posi
                     className={message.role === "user" ? "flex justify-end" : "flex justify-start"}
                   >
                     <div
+                      dir="auto"
                       className={
                         message.role === "user"
                           ? "max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm leading-relaxed whitespace-pre-wrap"
-                          : "max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-sm leading-relaxed whitespace-pre-wrap"
+                          : "max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-sm leading-relaxed wrap-break-word"
                       }
                     >
-                      {text}
+                      {message.role === "user" ? text : <ChatMarkdown text={text} />}
                       {runningTool && (
                         <span className="block text-xs text-neutral-500 dark:text-neutral-400 mt-1">
                           Checking the resume…
@@ -221,9 +241,16 @@ export default function ChatWidget({ position = "fullstack" }: { position?: Posi
                 </div>
               )}
 
-              {error && (
+              {problem && (
                 <div className="text-xs text-neutral-500 dark:text-neutral-400">
-                  {friendlyError(error)}{" "}
+                  {problem} You can also email Omar at{" "}
+                  <a
+                    href={`mailto:${email}`}
+                    className="underline hover:text-neutral-900 dark:hover:text-white"
+                  >
+                    {email}
+                  </a>
+                  .{" "}
                   <button
                     type="button"
                     onClick={() => regenerate()}
@@ -269,8 +296,8 @@ export default function ChatWidget({ position = "fullstack" }: { position?: Posi
                 </motion.button>
               </form>
               <p className="mt-2 text-[11px] leading-snug text-neutral-400 dark:text-neutral-500">
-                AI answers can be imperfect. Contact details you share here are stored so Omar can
-                reply.
+                AI answers can be imperfect. Contact details you share here are emailed to Omar so
+                he can reply.
               </p>
             </div>
           </motion.div>

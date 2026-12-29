@@ -37,15 +37,19 @@ All resume content (personal info, skills, experience, education, etc.) is centr
   - `HoverScale` / `HoverLift`: Interactive hover effects
 
 ### AI Chat Agent
-A floating chat widget lets visitors ask questions about the resume. It is built on the Vercel AI SDK (`ai`, `@ai-sdk/openai`, `@ai-sdk/react`) and runs on `gpt-4o-mini`.
+A floating chat widget lets visitors ask questions about the resume. It is built on the Vercel AI SDK (`ai`, `@ai-sdk/openai`, `@ai-sdk/react`) and runs on `gpt-6-luna` with low reasoning effort.
 
-- **Route handler**: `src/app/api/chat/route.ts` — the project's only API route. It rate-limits by IP, validates the body with zod, builds the system prompt, and streams via `streamText().toUIMessageStreamResponse()`.
+- **Route handler**: `src/app/api/chat/route.ts` — it rate-limits by IP, validates the body with zod, trims the history (`src/lib/chat-history.ts`), builds the instructions, and streams via `streamText().toUIMessageStreamResponse()`.
 - **Grounding**: the entire resume is serialized into the system prompt by `buildResumeContext()` in `src/lib/resume-context.ts`. There is no RAG layer and none is needed — resume facts must always come from `src/data/*`, never be hardcoded in the prompt or the tools.
 - **Server tools** (`execute` in the route): `getExperience`, `getSkills`, `getContactInfo`, `captureLead`.
+- **Tool schemas**: do not use `z.email()` (or any regex with lookaheads) in an `inputSchema` — OpenAI then fails every request, because all tools are sent with each message. Validate in `execute` instead.
 - **Client tools** (no `execute`; handled by `onToolCall` in the widget): `navigateToSection`, `downloadResume`.
 - **Widget**: `src/components/chat/ChatWidget.tsx`, mounted per page so it answers from the matching resume variant (`position="fullstack"` on `/`, `"frontend"` on `/frontend`).
-- **Lead capture**: `captureLead` writes to a Supabase `leads` table via `src/lib/supabase.ts` (server-only). Schema is in `supabase/leads.sql`. The table has RLS enabled with no policies, so it requires the **secret** key (`sb_secret_…`, formerly `service_role`) — the publishable/anon key cannot insert.
-- **Env**: `OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY` — see `.env.example`. The legacy `SUPABASE_SERVICE_ROLE_KEY` name is still accepted as a fallback. The route degrades gracefully when Supabase is unset (the lead tool reports failure instead of throwing).
+- **Lead capture**: `captureLead` emails the visitor's details to `personalInfo.email` through Resend's REST API (`src/lib/leads.ts`, server-only). Only an email address is required, and the bot sends it as soon as a visitor gives one, unless they say not to. It uses the shared `onboarding@resend.dev` sender, which only delivers to the address the Resend account was created with; verify a domain to change that. Nothing is stored in a database.
+- **Env**: `OPENAI_API_KEY`, `RESEND_API_KEY` — see `.env.example`. Without the Resend key the lead tool reports failure instead of throwing, and the bot gives out the email address.
+
+### Contact Form
+`src/components/sections/ContactForm.tsx` (inside the Contact section) posts to `src/app/api/contact/route.ts`, which validates with zod, drops bots through a hidden `trap` field, allows 5 messages per hour per IP, and emails the message with the same `sendLead()` helper as the chat agent.
 
 ### Theme System
 The app uses a custom `ThemeProvider` (client component) that:
@@ -75,14 +79,14 @@ src/
 │   ├── layout.tsx     # Root layout with metadata and theme provider
 │   ├── page.tsx       # Home page (composes all sections)
 │   └── globals.css    # Global styles, theme variables, Tailwind imports
-│   └── api/chat/      # AI chat agent route handler
+│   └── api/           # Route handlers: chat (AI agent) and contact (contact form)
 ├── components/
 │   ├── animations/    # Framer Motion animation wrappers
 │   ├── chat/          # Floating AI chat widget + its inline icons
 │   ├── layout/        # Sidebar navigation
 │   ├── sections/      # Page sections (Hero, About, Skills, etc.)
 │   └── ThemeProvider.tsx  # Client-side theme management
-├── lib/               # Server-side helpers (resume context, rate limit, Supabase)
+├── lib/               # Server-side helpers (resume context, rate limit, chat history, lead emails)
 └── data/
     └── resume.ts      # All portfolio content (export const objects)
 ```
