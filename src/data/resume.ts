@@ -3,22 +3,24 @@ export const personalInfo = {
   title: "Full-Stack Developer",
   email: "omar.aboobia@gmail.com",
   phone: "+201012052557",
-  linkedin: "https://linkedin.com/in/omar-elsaid",
-  github: "https://github.com/omar-elsaid",
+  linkedin: "https://linkedin.com/in/omar-elsaid-23612018a",
+  github: "https://github.com/omarelsaid20",
   location: "Egypt",
 };
 
 export const profile = `Full-stack developer who builds and ships production web applications end to end with Node.js and React.js, with hands-on experience building AI agent-driven products — chat and voice agents, RAG pipelines, Google ADK, and Vertex AI — alongside traditional fullstack development. Strong across the modern JavaScript/TypeScript stack — React.js, Next.js, NestJS, and Express.js — with solid command of REST API design, relational and NoSQL databases (MySQL, MongoDB, Supabase, Convex), and Git-based collaboration. Comfortable owning features from the database and API layer through to responsive, high-performance UIs, and effective working in fast-paced, cross-functional teams.`;
 
 export const achievements = [
-  "Building NarraOS, a healthcare screening platform end-to-end with Next.js, Node.js/NestJS, Convex, and Better Auth.",
-  "Built and shipped AI sales agents (text chat & voice) using Google ADK, Vertex AI, RAG pipelines, Claude, and OpenAI APIs.",
+  "Building NarraOS, a healthcare screening platform end-to-end with Next.js, Node.js, Convex, and Better Auth.",
+  "Using the Claude API at Narralabs.ai to generate patient reports and summarize sessions.",
+  "Built and shipped 10 AI sales agents (8 chat & voice, 2 phone-call) using Google ADK, Vertex AI, RAG pipelines, Claude, and OpenAI APIs.",
+  "Sole developer of turningpage.org, a live, multilingual Quran reading app built with Next.js, optimized for search, with a RAG pipeline over more than 10 source books.",
   "Integrated real-time phone communications with Twilio and automated billing with Stripe & GoCardless.",
   "Designed scalable frontend architectures, reusable component systems, and custom hooks across multiple production products.",
 ];
 
 export const education = {
-  degree: "Faculty of computers and information",
+  degree: "Bachelor of Computer Science",
   university: "Mansoura University",
   location: "Mansoura, Egypt",
   period: "2016 – 2020",
@@ -34,6 +36,9 @@ export const skills = {
     "Socket.io",
     "tRPC",
     "SSR",
+    "Webhooks",
+    "Scheduled jobs (cron, Vercel Cron)",
+    "BullMQ",
   ],
   frontend: [
     "React.js",
@@ -45,21 +50,30 @@ export const skills = {
     "React Query (TanStack Query)",
     "tRPC",
     "Framer Motion",
+    "Technical SEO",
   ],
   ai: [
     "Google ADK",
     "Vertex AI",
     "RAG",
     "Claude & OpenAI API integration",
-    "AI agent (chat & voice)",
+    "Claude Agent SDK",
+    "AI agents (chat, voice & phone)",
+    "Tool calling",
+    "LangChain",
+    "LangGraph",
+    "n8n",
     "Typesense (search)",
   ],
   database: [
+    "PostgreSQL",
     "MySQL",
     "MongoDB",
     "Supabase (PostgreSQL)",
     "Firebase",
     "Convex",
+    "Prisma",
+    "Redis",
   ],
   styling: [
     "Tailwind CSS",
@@ -73,25 +87,28 @@ export const skills = {
     "Git",
     "Postman",
     "Agile",
-    "CI/CD",
+    "CI/CD (GitHub Actions, Vercel)",
+    "Docker",
+    "Vitest, Jest & Playwright",
     "Stripe & GoCardless integrations",
     "Twilio",
-    "Google Cloud Platform (Cloud Run, Cloud Functions)",
   ],
 };
 
 export const experiences = [
   {
     title: "Full Stack Developer",
-    company: "Naralabs.ai",
+    company: "Narralabs.ai",
     location: "Riyadh, SA - Remote",
     period: "Jan 2026 - Present",
     responsibilities: [
-      "Building NarraOS, a healthcare screening platform, end-to-end using React, Next.js, and TypeScript on the frontend and Node.js / NestJS on the backend, with Convex powering the reactive backend.",
+      "Building NarraOS, a healthcare screening platform, end-to-end using React, Next.js, and TypeScript on the frontend, with Node.js and Convex on the backend.",
+      "Use the Claude API to generate patient reports and summarize sessions.",
       "Developed real-time, data-driven features — case management, notifications, and referral/appointment workflows — backed by Convex.",
       "Implemented security and compliance measures aligned with PDPL, including CSP headers, rate limiting, and security audit logging; handled authentication with Better Auth.",
-      "Designed and integrated REST APIs and third-party services with attention to performance, security, and data-compliance requirements.",
+      "Designed and integrated REST APIs and third-party services with attention to performance, security, and data-compliance requirements, using Redis caching.",
       "Built reusable, accessible UI components and a maintainable frontend architecture for a complex clinical workflow product.",
+      "Wrote automated UI tests and reviewed other developers' code.",
     ],
   },
   {
@@ -101,12 +118,13 @@ export const experiences = [
     period: "Aug 2025 - Jan 2026",
     responsibilities: [
       "Owned the frontend architecture and UX across all of Carpass's customer-facing websites, converting product requirements into polished, high-performance interfaces with Next.js and TypeScript.",
-      "Built and shipped AI sales agents — text chat agents and voice agents — using Google ADK and Vertex AI, with a RAG pipeline to manage and ground responses in a knowledgebase.",
-      "Integrated Claude and OpenAI as additional LLM providers for the agent platform (a SaaS product).",
+      "Built and shipped 8 chat and voice AI sales agents and 2 phone-call agents using Google ADK and Vertex AI, with tool calling and a RAG pipeline to manage and ground responses in a knowledgebase.",
+      "Integrated Claude and OpenAI as additional LLM providers for the multi-tenant agent platform (a SaaS product).",
       "Used Typesense to build a fast search tool powering the agents' knowledge retrieval.",
       "Integrated Twilio for live voice calling, connecting agents to real customers over the phone for automated sales conversations.",
       "Implemented Stripe and GoCardless for payment processing, handling both card and direct-debit billing flows.",
-      "Worked across the stack (Next.js frontend, NestJS backend) to ship these features end-to-end — from data/API layer to UI.",
+      "Worked across the stack (Next.js frontend, NestJS backend) to ship these features end-to-end — from data/API layer to UI, with Prisma ORM.",
+      "Talked directly with clients in English.",
     ],
   },
   {
@@ -141,6 +159,7 @@ export const experiences = [
       "Maintained and extended a legacy codebase, shipping new features and bug fixes without disrupting production.",
       "Built an SEO-optimized, high-performance landing page with Next.js and a real-time analytics dashboard with React.js and TypeScript.",
       "Implemented backend features in Node.js and Express — REST endpoints and data processing logic — to support new frontend functionality.",
+      "Built map features with Google Maps and Leaflet.",
       "Created reusable UI components for visual consistency and faster delivery.",
     ],
   },
