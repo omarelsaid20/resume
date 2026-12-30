@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -9,6 +10,7 @@ const navItems = [
   { id: "about", label: "About", icon: UserIcon },
   { id: "skills", label: "Skills", icon: CodeIcon },
   { id: "experience", label: "Experience", icon: BriefcaseIcon },
+  { id: "blog", label: "Blog", icon: PenIcon },
   { id: "contact", label: "Contact", icon: MailIcon },
 ];
 
@@ -40,6 +42,14 @@ function BriefcaseIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" />
+    </svg>
+  );
+}
+
+function PenIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
     </svg>
   );
 }
@@ -85,7 +95,10 @@ function MoonIcon({ className }: { className?: string }) {
 }
 
 export default function Sidebar() {
-  const [activeSection, setActiveSection] = useState("home");
+  const router = useRouter();
+  const onBlogPage = usePathname().startsWith("/blog");
+  const [scrolledSection, setScrolledSection] = useState("home");
+  const activeSection = onBlogPage ? "blog" : scrolledSection;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
@@ -97,7 +110,7 @@ export default function Sidebar() {
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
         if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navItems[i].id);
+          setScrolledSection(navItems[i].id);
           break;
         }
       }
@@ -107,10 +120,12 @@ export default function Sidebar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  const goToSection = (id: string) => {
+    if (onBlogPage) {
+      // The sections are on the home page.
+      router.push(id === "blog" ? "/blog" : `/#${id}`);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }
     setIsMobileMenuOpen(false);
   };
@@ -164,7 +179,7 @@ export default function Sidebar() {
           {navItems.map((item) => (
             <li key={item.id}>
               <button
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => goToSection(item.id)}
                 className={`flex items-center w-full gap-3 px-6 py-3 text-left transition-colors ${
                   activeSection === item.id
                     ? "text-neutral-900 dark:text-white bg-neutral-100 dark:bg-neutral-800"
@@ -187,7 +202,7 @@ export default function Sidebar() {
             {navItems.map((item) => (
               <li key={item.id}>
                 <motion.button
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => goToSection(item.id)}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                   className={`group relative flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-200 ${

@@ -44,11 +44,14 @@ export default function ChatWidget({ position = "fullstack" }: { position?: Posi
       // Client-side tools. Never await addToolOutput here — it deadlocks the stream.
       if (toolCall.toolName === "navigateToSection") {
         const { sectionId } = toolCall.input as { sectionId: string };
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+        const section = document.getElementById(sectionId);
+        section?.scrollIntoView({ behavior: "smooth" });
         addToolOutput({
           tool: "navigateToSection",
           toolCallId: toolCall.toolCallId,
-          output: `Scrolled the page to the ${sectionId} section.`,
+          output: section
+            ? `Scrolled the page to the ${sectionId} section.`
+            : `The ${sectionId} section is on the home page, and the visitor is on a blog page. Give them this Markdown link: [${sectionId}](/#${sectionId})`,
         });
       }
 
@@ -137,7 +140,7 @@ export default function ChatWidget({ position = "fullstack" }: { position?: Posi
                   Ask about Omar
                 </p>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                  Answers come from his resume
+                  Answers come from his resume and blog
                 </p>
               </div>
               <button

@@ -51,6 +51,18 @@ A floating chat widget lets visitors ask questions about the resume. It is built
 ### Contact Form
 `src/components/sections/ContactForm.tsx` (inside the Contact section) posts to `src/app/api/contact/route.ts`, which validates with zod, drops bots through a hidden `trap` field, allows 5 messages per hour per IP, and emails the message with the same `sendLead()` helper as the chat agent.
 
+### Blog
+Posts live in `src/data/blog/`, one file per post (Markdown body plus title, summary, date and repo), listed in `index.ts`. The home section (`src/components/sections/Blog.tsx`), `/blog` and `/blog/[slug]` all read from there.
+- **Add a post**: create the file and add it to `posts` in `index.ts`. An opening figure is optional: map the slug to a client component in `src/components/blog/PostFigure.tsx`.
+- **Figures** use the projects' real recorded results. Do not invent numbers or quotes.
+- **Chat**: `src/lib/blog-context.ts` puts every post in the chat's system prompt.
+- **Sidebar**: on `/blog` pages its items link back to the home page sections.
+
+### Search Engines (SEO)
+- `src/lib/site.ts` holds the public address. Change it there if the site gets its own domain.
+- `src/app/sitemap.ts` lists the home page, `/blog` and every post. `/frontend` is left out and names `/` as its canonical page.
+- Each post has a `searchTitle` for Google, separate from the title on the page.
+
 ### Theme System
 The app uses a custom `ThemeProvider` (client component) that:
 - Persists theme preference in localStorage
@@ -88,6 +100,7 @@ src/
 │   └── ThemeProvider.tsx  # Client-side theme management
 ├── lib/               # Server-side helpers (resume context, rate limit, chat history, lead emails)
 └── data/
+    ├── blog/          # Blog posts
     └── resume.ts      # All portfolio content (export const objects)
 ```
 
