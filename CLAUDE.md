@@ -59,7 +59,7 @@ Posts live in `src/data/blog/`, one file per post (Markdown body plus title, sum
 - **Sidebar**: on `/blog` pages its items link back to the home page sections.
 
 ### Search Engines (SEO)
-- `src/lib/site.ts` holds the public address. Change it there if the site gets its own domain.
+- `src/lib/site.ts` holds the public address. Change it there if the site moves.
 - `src/app/sitemap.ts` lists the home page, `/blog` and every post. `/frontend` is left out and names `/` as its canonical page.
 - Each post has a `searchTitle` for Google, separate from the title on the page.
 
