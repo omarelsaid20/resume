@@ -25,11 +25,14 @@ npm run lint
 ## Architecture
 
 ### Data-Driven Content
-All resume content (personal info, skills, experience, education, etc.) is centralized in `src/data/resume.ts`. This is a **single source of truth** for portfolio content - update this file to change displayed information across all sections.
+All resume content (personal info, skills, experience, education, the opening words) is centralized in `src/data/resume.ts`, and in `src/data/frontend_resume.ts` for `/frontend`. This is a **single source of truth** for portfolio content.
+
+Projects live in `src/data/projects.ts`: `projects` are Omar's own, `teamWork` is Omar's part of company products. Company work is shown with drawings, never with real private screens or as if Omar built all of it. The chat knows about `projects` through `buildResumeContext()`.
 
 ### Component Structure
-- **Layout Components** (`src/components/layout/`): Sidebar navigation with theme toggle
-- **Section Components** (`src/components/sections/`): Each major section (Hero, About, Skills, Experience, Contact) is a standalone component that imports data from `resume.ts`
+- **Layout Components** (`src/components/layout/`): `Header` (top bar, phone menu, CV, theme toggle) and `Backdrop` (the moving background)
+- **Section Components** (`src/components/sections/`): Hero, Work, About, Experience, Skills, Blog, Contact. They get their data from `getResume(position)`
+- **Work Components** (`src/components/work/`): the film player, the stacking project cards, the drawings of team work, and `AfterTheTap` in the hero. `AfterTheTap` follows the seconds of `turning-page.mp4`, so update its `moments` if that film changes
 - **Animation System** (`src/components/animations/index.tsx`): Reusable Framer Motion animation components:
   - `FadeIn`: Scroll-triggered fade animations with directional support
   - `StaggerContainer` / `StaggerItem`: Sequential animations for lists
@@ -56,27 +59,28 @@ Posts live in `src/data/blog/`, one file per post (Markdown body plus title, sum
 - **Add a post**: create the file and add it to `posts` in `index.ts`. An opening figure is optional: map the slug to a client component in `src/components/blog/PostFigure.tsx`.
 - **Figures** use the projects' real recorded results. Do not invent numbers or quotes.
 - **Chat**: `src/lib/blog-context.ts` puts every post in the chat's system prompt.
-- **Sidebar**: on `/blog` pages its items link back to the home page sections.
+- **Header**: on `/blog` pages its items link back to the home page sections.
 
 ### Search Engines (SEO)
 - `src/lib/site.ts` holds the public address. Change it there if the site moves.
 - `src/app/sitemap.ts` lists the home page, `/blog` and every post. `/frontend` is left out and names `/` as its canonical page.
 - Each post has a `searchTitle` for Google, separate from the title on the page.
 
+### Films
+Short silent recordings of the real projects, in `public/films/` (one `.mp4` and one `.webp` still each). They play only while on screen and each has a pause button. Record them with sample data only, never with another person's name or photo.
+
 ### Theme System
-The app uses a custom `ThemeProvider` (client component) that:
-- Persists theme preference in localStorage
-- Defaults to dark mode
-- Applies theme class to document root
-- Provides `useTheme()` hook for accessing/toggling theme
+The class on `<html>` is the source of truth: `dark` or nothing. Dark is the default. A small script in `layout.tsx` applies the saved choice before the first paint, and `useTheme()` from `ThemeProvider` reads and toggles it. The choice is kept in localStorage.
 
 Theme classes are applied via Tailwind's custom `dark` variant (configured in `globals.css` with `@custom-variant`).
 
 ### Styling Approach
 - **Tailwind CSS v4** with PostCSS plugin (`@tailwindcss/postcss`)
-- Custom CSS variables for background/foreground colors in `globals.css`
+- Colour tokens in `globals.css`: `ground`, `panel`, `raised`, `line`, `ink`, `quiet`, `accent`. Prefer them over `neutral-*` with `dark:` pairs, which only the blog and the chat still use
+- `data-glow` on a section picks the pair of lights behind the page (see `Backdrop.tsx`)
+- Utilities `wrap` (page width) and `heading` (section titles)
 - Responsive design with mobile-first approach
-- Glassmorphism effects and gradient backgrounds for visual interest
+- Every animation must stop for `prefers-reduced-motion`
 
 ### TypeScript Configuration
 - Path alias `@/*` maps to `./src/*` for clean imports
@@ -95,12 +99,14 @@ src/
 ├── components/
 │   ├── animations/    # Framer Motion animation wrappers
 │   ├── chat/          # Floating AI chat widget + its inline icons
-│   ├── layout/        # Sidebar navigation
-│   ├── sections/      # Page sections (Hero, About, Skills, etc.)
+│   ├── layout/        # Header and moving background
+│   ├── sections/      # Page sections (Hero, Work, Skills, etc.)
+│   ├── work/          # Project films, cards and drawings
 │   └── ThemeProvider.tsx  # Client-side theme management
 ├── lib/               # Server-side helpers (resume context, rate limit, chat history, lead emails)
 └── data/
     ├── blog/          # Blog posts
+    ├── projects.ts    # Own projects and team work
     └── resume.ts      # All portfolio content (export const objects)
 ```
 
@@ -124,9 +130,9 @@ Section components use `FadeIn`, `StaggerContainer`, and other animation compone
 ```
 
 ### Theme-Aware Styling
-Use Tailwind's `dark:` prefix for dark mode variants:
+The colour tokens change with the theme by themselves:
 ```tsx
-className="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-white"
+className="bg-panel text-ink border border-line"
 ```
 
 ## Notes
@@ -134,4 +140,4 @@ className="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-white"
 - This is a single-page application with smooth scrolling navigation
 - All external icons are inline SVG components (no icon libraries)
 - PDF resume available in `public/resume.pdf`
-- Inter font loaded via `next/font/google` in layout
+- Bricolage Grotesque (headings) and Instrument Sans (text) loaded via `next/font/google` in layout

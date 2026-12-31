@@ -5,15 +5,11 @@ import { posts } from "@/data/blog";
 
 export default function Blog() {
   return (
-    <section id="blog" className="py-24 px-6 lg:px-16 bg-white dark:bg-neutral-950">
-      <div className="max-w-5xl mx-auto">
+    <section id="blog" data-glow="sky" className="py-24 lg:py-32">
+      <div className="wrap">
         <FadeIn className="mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
-            Blog
-          </h2>
-          <p className="text-neutral-600 dark:text-neutral-300">
-            What I learned from building with AI, including the parts that went wrong.
-          </p>
+          <h2 className="heading">What I learned from building with AI</h2>
+          <p className="mt-5 text-lg text-quiet">Including the parts that went wrong.</p>
         </FadeIn>
 
         <StaggerContainer className="grid gap-6 lg:grid-cols-2">
@@ -27,7 +23,7 @@ export default function Blog() {
         {posts.length > 2 && (
           <Link
             href="/blog"
-            className="inline-block mt-8 underline underline-offset-4 text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white"
+            className="inline-block mt-8 font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent"
           >
             All posts
           </Link>

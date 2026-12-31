@@ -8,6 +8,13 @@ export const personalInfo = {
     location: "Damietta, Egypt",
 };
 
+/** The words at the top of the home page and in the About section. */
+export const opening = {
+  headline: ["I'm Omar.", "I build the part people touch."],
+  intro: "Fast, clear screens in React and Next.js. I'm a frontend developer in Egypt, working remotely.",
+  about: "I'm a frontend developer from Egypt. I work remotely, with teams in Riyadh and London. I turn a design into screens that are quick and clear, and lately most of them have AI behind them.",
+};
+
 export const profile = `Frontend Developer with experience building production-ready React.js and Next.js applications using TypeScript. Specialized in creating scalable, component-driven user interfaces from pixel-perfect Figma designs while maintaining excellent performance and user experience. Experienced in AI-powered SaaS platforms, real-time applications, and healthcare solutions. Comfortable working across the full stack using Node.js and NestJS when backend development is required. Passionate about clean architecture, reusable components, modern state management, and delivering maintainable software.`;
 
 export const achievements = [
@@ -177,6 +184,7 @@ export const statistics = [
 
 export default {
     personalInfo,
+    opening,
     profile,
     achievements,
     education,

@@ -57,7 +57,7 @@ export default async function PostPage({ params }: Props) {
         <Link href="/blog" className={linkStyle}>
           All posts
         </Link>
-        <h1 className="mt-8 text-4xl sm:text-5xl font-bold leading-tight text-balance text-neutral-900 dark:text-white">
+        <h1 className="heading mt-8">
           {post.title}
         </h1>
         <p className="mt-5 text-xl leading-relaxed text-neutral-600 dark:text-neutral-300">
@@ -87,7 +87,7 @@ export default async function PostPage({ params }: Props) {
                 <li key={slug}>
                   <Link
                     href={`/blog/${slug}`}
-                    className="text-xl font-semibold text-neutral-900 dark:text-white hover:underline underline-offset-4"
+                    className="font-display text-2xl font-semibold tracking-tight hover:underline underline-offset-4"
                   >
                     {title}
                   </Link>

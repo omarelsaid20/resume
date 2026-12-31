@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { primaryButton } from "@/components/ui";
 
 type Status =
   | { type: "idle" }
@@ -8,9 +9,9 @@ type Status =
   | { type: "sent"; email: string }
   | { type: "failed"; message: string };
 
-const labelClass = "block mb-2 text-sm font-medium text-neutral-900 dark:text-white";
+const labelClass = "block mb-2 font-medium";
 const fieldClass =
-  "w-full px-4 py-3 text-base rounded-lg bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white border border-neutral-300 dark:border-neutral-600 focus:outline-none focus:border-neutral-900 dark:focus:border-white transition-colors duration-150";
+  "w-full px-4 py-3 text-base rounded-xl bg-ground text-ink border border-quiet/60 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150";
 
 export default function ContactForm({
   position,
@@ -53,9 +54,9 @@ export default function ContactForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-6 sm:p-8 bg-neutral-50 dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700"
+      className="p-6 sm:p-9 bg-panel/85 rounded-3xl border border-line"
     >
-      <h3 className="mb-6 text-xl font-semibold text-neutral-900 dark:text-white">
+      <h3 className="mb-6 text-2xl font-semibold tracking-tight">
         Send me a message
       </h3>
 
@@ -112,7 +113,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={sending}
-          className="w-full py-3 px-6 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium rounded-lg hover:bg-neutral-700 dark:hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-white disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150"
+          className={`${primaryButton} w-full disabled:opacity-60 disabled:cursor-not-allowed`}
         >
           {sending ? "Sending…" : "Send message"}
         </button>

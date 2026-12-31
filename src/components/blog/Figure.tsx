@@ -17,7 +17,7 @@ export default function Figure({
   return (
     <figure
       ref={ref}
-      className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 p-5 sm:p-8"
+      className="rounded-3xl border border-line bg-panel p-5 sm:p-8"
     >
       <div className="flex items-start justify-between gap-4 mb-6">
         <p className="font-semibold text-neutral-900 dark:text-white">{title}</p>

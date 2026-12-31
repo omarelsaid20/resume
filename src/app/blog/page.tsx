@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="max-w-5xl mx-auto">
-      <h1 className="text-4xl sm:text-5xl font-bold text-neutral-900 dark:text-white">Blog</h1>
-      <p className="mt-4 mb-12 text-neutral-600 dark:text-neutral-300">
-        What I learned from building with AI, including the parts that went wrong.
+    <div>
+      <h1 className="heading">What I learned from building with AI</h1>
+      <p className="mt-5 mb-12 text-lg text-quiet">
+        Including the parts that went wrong.
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
         {posts.map((post) => (

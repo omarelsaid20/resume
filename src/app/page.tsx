@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import Sidebar from "@/components/layout/Sidebar";
+import Backdrop from "@/components/layout/Backdrop";
+import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/Hero";
+import Work from "@/components/sections/Work";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
@@ -21,12 +23,14 @@ export default function Home() {
       <JsonLd
         data={{ "@type": "Person", name, jobTitle: title, url: SITE_URL, sameAs: [github, linkedin] }}
       />
-      <Sidebar />
-      <main className="lg:ml-20 pt-16 lg:pt-0">
+      <Backdrop />
+      <Header />
+      <main>
         <Hero position="fullstack" />
+        <Work />
         <About position="fullstack" />
-        <Skills position="fullstack" />
         <Experience position="fullstack" />
+        <Skills position="fullstack" />
         <Blog />
         <Contact position="fullstack" />
       </main>

@@ -1,5 +1,6 @@
 import fullstack_resume from "@/data/resume";
 import frontend_resume from "@/data/frontend_resume";
+import { projects } from "@/data/projects";
 
 export type Position = "fullstack" | "frontend";
 
@@ -12,9 +13,7 @@ export type Resume = Omit<typeof fullstack_resume, "skills"> & {
   skills: Record<string, string[]>;
 };
 
-/**
- * Same selector the section components use (see src/components/sections/Contact.tsx).
- */
+/** The resume that belongs to a page: "/" is fullstack, "/frontend" is frontend. */
 export function getResume(position: Position): Resume {
   return position === "fullstack" ? fullstack_resume : frontend_resume;
 }
@@ -26,15 +25,15 @@ export function getSkillCategories(position: Position): string[] {
 const categoryLabels: Record<string, string> = {
   backend: "Backend",
   frontend: "Frontend",
-  ai: "AI & Agents",
+  ai: "AI",
   database: "Databases",
-  styling: "Styling & UI",
-  toolsAndCloud: "Tools & Cloud",
+  styling: "Styling",
+  toolsAndCloud: "Tools and cloud",
   cloud: "Cloud",
   tools: "Tools",
 };
 
-function labelFor(category: string) {
+export function labelFor(category: string) {
   return categoryLabels[category] ?? category;
 }
 
@@ -59,6 +58,17 @@ export function buildResumeContext(position: Position): string {
     ].join("\n"),
   );
 
+  const projectBlocks = projects.map(({ name, status, text, stack, site, code }) =>
+    [
+      `### ${name}`,
+      `${status}.`,
+      text,
+      `- Built with: ${stack.join(", ")}`,
+      ...(site ? [`- Link: ${site}`] : []),
+      ...(code ? [`- Code: ${code}`] : []),
+    ].join("\n"),
+  );
+
   return [
     `## Personal`,
     `- Name: ${personalInfo.name}`,
@@ -74,6 +84,9 @@ export function buildResumeContext(position: Position): string {
     ``,
     `## Highlights`,
     ...achievements.map((item) => `- ${item}`),
+    ``,
+    `## Own projects`,
+    ...projectBlocks,
     ``,
     `## Skills`,
     ...skillLines,

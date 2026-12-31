@@ -8,6 +8,13 @@ export const personalInfo = {
   location: "Egypt",
 };
 
+/** The words at the top of the home page and in the About section. */
+export const opening = {
+  headline: ["I'm Omar.", "I build the whole product."],
+  intro: "The screen you touch, the server behind it, and the AI inside. I'm a full-stack developer in Egypt, working remotely.",
+  about: "I'm a full-stack developer from Egypt. I work remotely, with teams in Riyadh and London. I take a feature from the database to the screen, and lately most of them have AI inside.",
+};
+
 export const profile = `Full-stack developer who builds and ships production web applications end to end with Node.js and React.js, with hands-on experience building AI agent-driven products — chat and voice agents, RAG pipelines, Google ADK, and Vertex AI — alongside traditional fullstack development. Strong across the modern JavaScript/TypeScript stack — React.js, Next.js, NestJS, and Express.js — with solid command of REST API design, relational and NoSQL databases (MySQL, MongoDB, Supabase, Convex), and Git-based collaboration. Comfortable owning features from the database and API layer through to responsive, high-performance UIs, and effective working in fast-paced, cross-functional teams.`;
 
 export const achievements = [
@@ -183,6 +190,7 @@ export const statistics = [
 
 export default {
   personalInfo,
+  opening,
   profile,
   achievements,
   education,

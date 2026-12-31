@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import Sidebar from "@/components/layout/Sidebar";
+import Backdrop from "@/components/layout/Backdrop";
+import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/Hero";
+import Work from "@/components/sections/Work";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
@@ -14,12 +16,14 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Frontend() {
     return (
         <>
-            <Sidebar />
-            <main className="lg:ml-20 pt-16 lg:pt-0">
+            <Backdrop />
+            <Header />
+            <main>
                 <Hero position="frontend" />
+                <Work />
                 <About position="frontend" />
-                <Skills position="frontend" />
                 <Experience position="frontend" />
+                <Skills position="frontend" />
                 <Blog />
                 <Contact position="frontend" />
             </main>

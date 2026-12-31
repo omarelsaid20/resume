@@ -26,7 +26,7 @@ const MODEL = "gpt-6-luna";
 const MAX_OUTPUT_TOKENS = 3_000;
 
 // Must match the `id` on each <section> in src/components/sections/.
-const sectionIds = ["home", "about", "skills", "experience", "blog", "contact"] as const;
+const sectionIds = ["home", "work", "about", "experience", "skills", "blog", "contact"] as const;
 
 const bodySchema = z.object({
   position: z.enum(["fullstack", "frontend"]).default("fullstack"),
